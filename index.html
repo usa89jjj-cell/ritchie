@@ -8,10 +8,15 @@
     <meta name="description" content="ブラウザだけで使えるAI背景透過ツール" />
     <title>Kirei Cut｜AI背景透過</title>
   </head>
-  <body class="notranslate" translate="no">
-    <div id="root" class="notranslate" translate="no">
+  <body>
+    <div id="root">
       <div style="font-family:system-ui;padding:32px">アプリを読み込んでいます…</div>
     </div>
+    <aside id="global-error" class="global-error" role="alert" hidden>
+      <strong>予期しないエラーが発生しました</strong>
+      <span>画面が正しく動かない場合は、再読み込みしてください。</span>
+      <button type="button" onclick="window.location.reload()">再読み込み</button>
+    </aside>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,47 +1,27 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 
 type Props = { children: ReactNode };
-type State = { hasError: boolean; resetKey: number };
+type State = { hasError: boolean };
 
 export class ErrorBoundary extends Component<Props, State> {
-  state: State = { hasError: false, resetKey: 0 };
+  state: State = { hasError: false };
 
   static getDerivedStateFromError(): State {
-    return { hasError: true, resetKey: 0 };
-  }
-
-  componentDidMount() {
-    window.addEventListener('error', this.handleWindowError);
-    window.addEventListener('unhandledrejection', this.handleUnhandledRejection);
-  }
-
-  componentWillUnmount() {
-    window.removeEventListener('error', this.handleWindowError);
-    window.removeEventListener('unhandledrejection', this.handleUnhandledRejection);
+    return { hasError: true };
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('Application error', error, info.componentStack);
   }
 
-  private handleWindowError = (event: ErrorEvent) => {
-    console.error('Unhandled window error', event.error ?? event.message);
-    this.setState({ hasError: true });
-  };
-
-  private handleUnhandledRejection = (event: PromiseRejectionEvent) => {
-    console.error('Unhandled promise rejection', event.reason);
-    this.setState({ hasError: true });
-  };
-
   private retry = () => {
-    this.setState((state) => ({ hasError: false, resetKey: state.resetKey + 1 }));
+    this.setState({ hasError: false });
   };
 
   render() {
     if (this.state.hasError) {
       return (
-        <main className="fatal-error notranslate" translate="no" role="alert">
+        <main className="fatal-error" role="alert">
           <div className="fatal-error__mark">!</div>
           <h1>うまく表示できませんでした</h1>
           <p>ブラウザ拡張機能などの影響で画面が変更された可能性があります。</p>
@@ -53,6 +33,6 @@ export class ErrorBoundary extends Component<Props, State> {
       );
     }
 
-    return <div key={this.state.resetKey} className="react-app-root notranslate" translate="no">{this.props.children}</div>;
+    return this.props.children;
   }
 }
